@@ -1,0 +1,50 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+// Patch missing namespaces for Android modules (AGP 8+ requirement)
+// Configure when Android plugin is applied (no afterEvaluate usage)
+subprojects { p ->
+    def applyNamespaceFromManifest = { proj ->
+        def androidExt = proj.extensions.findByName("android")
+        if (androidExt == null) return
+
+        def hasNamespaceProp = androidExt.hasProperty("namespace")
+        def currentNamespace = hasNamespaceProp ? androidExt.namespace : null
+        if (currentNamespace != null && currentNamespace.toString().trim()) return
+
+        def manifestFile = proj.file("src/main/AndroidManifest.xml")
+        if (!manifestFile.exists()) return
+
+        def text = manifestFile.getText("UTF-8")
+        def matcher = (text =~ /package="([^"]+)"/)
+        if (matcher.find()) {
+            def pkg = matcher.group(1)
+            if (pkg) {
+                androidExt.namespace = pkg
+                println("Applied namespace '${pkg}' to project '${proj.path}' from its AndroidManifest.xml")
+            }
+        }
+    }
+
+    p.plugins.withId("com.android.library") {
+        applyNamespaceFromManifest(p)
+    }
+    p.plugins.withId("com.android.application") {
+        applyNamespaceFromManifest(p)
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

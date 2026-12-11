@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "526673607450",
+    "project_id": "tarouq-9a8f5",
+    "storage_bucket": "tarouq-9a8f5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:526673607450:android:7ed8434603ff3b3e814aa3",
+        "android_client_info": {
+          "package_name": "com.metagate.tarouq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6lpQrjimllZ0m-ClAHxBopH3xfA91yQM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
